@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #444;
+  color: #f3f3f3;
+}
+
+nav {
+  background-color: #741111; 
+  padding: 15px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ffd700; /* ოქროსფერი */
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+nav ul li a:hover {
+  color: #fff;
+  transform: scale(1.1); 
+}
+
+.page-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #262626;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  border: 1px solid #d4af37; 
+  text-align: center;}
+  
+  
+
+
+h1, h2, h3 {
+  color: #ffd700;
+  margin-bottom: 20px;
+}
+
+
+.character-img {
+  width: 250px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.character-img:hover {
+  transform: scale(1.03);
+}
+
+.facts-list {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.facts-list li {
+  width: 100%;
+  max-width: 400px;
+}
+
+.fact-link {
+  display: block;
+  padding: 15px;
+  background-color: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  border: 1px solid #444;
+  transition: all 0.3s ease;
+}
+
+.fact-link:hover {
+  background-color: #741111;
+  border-color: #ffd700;
+  color: #ffd700;
+  transform: translateY(-2px);
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #e0e0e0;
+  text-align: justify;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #ffd700;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+} 
+
+.about-page-bg {
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("../assets/backgroundhomepage.jpg") !important; 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px 20px; 
+  box-sizing: border-box;
+}

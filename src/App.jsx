@@ -1,11 +1,11 @@
-
-import TodoApp from './components/ToDoApp';
-
+import { RouterProvider } from "react-router";
+import router from "./router.jsx"; 
 
 function App() {
+ 
   return (
     <div className="App">
-      <TodoApp />
+      <RouterProvider router={router} />
     </div>
   );
 }
