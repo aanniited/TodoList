@@ -1,42 +1,51 @@
-import { useState } from "react"
-import { useDispatch } from "react-redux"
-import addTodoAction from "../store/todo/todo.actions"
-import { Link } from "react-router-dom"
-
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addTodoThunk } from "../store/todo/todo.slice";
+import { Link } from "react-router-dom";
 
 const CreateTodo = () => {
-  const dispatch = useDispatch()
-  const [value, setValue] = useState('')
+  const dispatch = useDispatch();
+  const [value, setValue] = useState("");
+  const { isDarkMode } = useSelector((state) => state.theme);
 
   const onSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
+    if (!value.trim()) return;
 
-    if (!value.trim()) return 
-    
     dispatch(
-      addTodoAction({
-        id: Date.now(),    
-        text: value,       
-        isDone: false,     
+      addTodoThunk({
+        title: value,
+        text: value,
+        completed: false,
       })
-    )
+    );
 
-    console.log(value)
-    setValue('')
-  }
+    setValue("");
+  };
 
   return (
-    <form onSubmit={onSubmit}>
-      <input 
-        type="text" 
-        className="todo-input"
-        value={value} 
-        onChange={(e) => setValue(e.target.value)} 
-      />
-      <button type="submit" className="btn btn-primary"> დამატება </button>
-      <Link to={'/'} className="nav-link"> To List</Link>
-    </form>
-  )
-}
+    <div style={{
+      backgroundColor: isDarkMode ? "#1e1e1e" : "#ffffff",
+      color: isDarkMode ? "#ffffff" : "#000000",
+      minHeight: "100vh",
+      width: "100%",
+      padding: "20px"
+    }}>
+      <form onSubmit={onSubmit}>
+        <input
+          type="text"
+          className="todo-input"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" className="btn btn-primary">დამატება</button>
+        <br /><br />
+        <Link to={"/"} className="nav-link" style={{ color: isDarkMode ? "#4dabf7" : "#007bff" }}>
+          To List
+        </Link>
+      </form>
+    </div>
+  );
+};
 
-export default CreateTodo
+export default CreateTodo;
